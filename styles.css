@@ -441,6 +441,7 @@ h1 {
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.06em;
+    white-space: nowrap;
     vertical-align: middle;
     color: #fff;
     background: #26478a;
