@@ -414,7 +414,7 @@ h1 {
     background: rgba(4, 21, 34, 0.88);
     border: 0.0625rem solid rgba(58, 148, 184, 0.25);
     border-radius: 0.625rem;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.15s ease-out, border-color 0.15s ease-out, box-shadow 0.15s ease-out;
 }
 
 .project.wip {
@@ -473,14 +473,15 @@ h1 {
     text-decoration: underline;
 }
 
-/* Cards fade in on scroll; script.js adds .js-reveal only when motion is allowed */
-.js-reveal .project {
+/* Cards fade in on scroll; script.js adds .js-reveal only when motion is allowed,
+   and .revealed once a card is in, so the slow fade never applies to hovering */
+.js-reveal .project:not(.revealed) {
     opacity: 0;
     transform: translateY(1.25rem);
-    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.js-reveal .project.visible {
+.js-reveal .project.visible:not(.revealed) {
     opacity: 1;
     transform: none;
 }

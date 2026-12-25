@@ -18,9 +18,11 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const card = entry.target;
             card.style.transitionDelay = `${Math.min(i, 4) * 90}ms`;
             card.classList.add('visible');
-            card.addEventListener('transitionend', () => {
+            card.addEventListener('transitionend', (event) => {
+                if (event.target !== card || event.propertyName !== 'opacity') return;
                 card.style.transitionDelay = '';
-            }, {once: true});
+                card.classList.add('revealed');
+            });
             revealObserver.unobserve(card);
         });
     }, {threshold: 0.15});
