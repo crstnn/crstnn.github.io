@@ -462,6 +462,23 @@ h1 {
     border-radius: 1rem;
 }
 
+.tags .live {
+    font-weight: 500;
+    color: #7fe0b0;
+    background: rgba(52, 199, 123, 0.16);
+}
+
+.tags .live::before {
+    content: '';
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.35rem;
+    vertical-align: 0.06rem;
+    background: currentColor;
+    border-radius: 50%;
+}
+
 .more {
     display: inline-block;
     margin-top: 1.5rem;
